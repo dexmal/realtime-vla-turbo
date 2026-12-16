@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Realtime-VLA TURBO: Unlocking Faster-than-Demonstration Execution Without Retraining | Dexmal</title>
+<meta name="author" content="Silong Zhang, Wenyi Tan, Tiancai Wang, Yucheng Zhao">
+<meta name="citation_title" content="Realtime-VLA TURBO: Unlocking Faster-than-Demonstration Execution Without Retraining">
+<meta name="citation_author" content="Zhang, Silong">
+<meta name="citation_author" content="Tan, Wenyi">
+<meta name="citation_author" content="Wang, Tiancai">
+<meta name="citation_author" content="Zhao, Yucheng">
+<meta name="citation_date" content="2026/12/15">
+<meta name="citation_online_date" content="2026/12/15">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.24127">
+<meta name="citation_arxiv_id" content="2612.24127">
+<link rel="canonical" href="https://dexmal.github.io/realtime-vla-turbo/">
+<link rel="alternate" type="application/x-bibtex" href="turbo.bib" title="BibTeX">
+<meta property="og:title" content="Realtime-VLA TURBO: Unlocking Faster-than-Demonstration Execution Without Retraining">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://dexmal.github.io/realtime-vla-turbo/">
+<meta property="og:description" content="A three-pen pick-and-place task in 10.88 seconds on average. See the robot trials and explore adaptive pacing.">
+<meta property="og:image" content="https://dexmal.github.io/realtime-vla-turbo/assets/turbo-third.jpg">
+<meta name="description" content="Unlocking faster-than-demonstration execution without retraining. Compare real robot rollouts and explore TURBO's adaptive pacing.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="assets/mark.svg">
+<script defer src="assets/trace.js"></script><script defer src="site.js"></script>
+</head>
+<body id="top">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 44 30"><path fill="currentColor" stroke="none" d="M0 27 13 3h8L8 27zm12 0L25 3h8L20 27zm12 0L37 3h7L31 27z"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h3v16H6zm9 0h3v16h-3z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</defs></svg>
+<header><div class="bar">
+<a class="brand" href="#top"><svg><use href="#mark"/></svg>Realtime-VLA</a>
+<nav aria-label="Sections"><a href="#demo">Comparison</a><a href="#demos">Demos</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></nav>
+<details class="series"><summary>More research <svg><use href="#down"/></svg></summary>
+<div><a href="https://arxiv.org/abs/2510.26742" target="_blank" rel="noopener">Realtime-VLA V1</a><a href="https://dexmal.github.io/realtime-vla-v2/" target="_blank" rel="noopener">Realtime-VLA V2</a><a href="https://dexmal.github.io/realtime-vla-flash/" target="_blank" rel="noopener">Realtime-VLA FLASH</a></div></details>
+</div></header>
+<main>
+<div class="intro">
+<canvas aria-hidden="true" id="waves"></canvas>
+<h1>Realtime-VLA <em>TURBO</em></h1>
+<p class="subtitle">Unlocking Faster-than-Demonstration Execution Without Retraining</p>
+<div class="byline">
+<div class="authors" role="group" aria-label="Authors">
+<a href="mailto:zhangsilong@dexmal.com">Silong Zhang</a>
+<a href="mailto:tanwenyi@dexmal.com">Wenyi Tan</a>
+<a href="mailto:wtc@dexmal.com">Tiancai Wang</a>
+<a href="mailto:zyc@dexmal.com">Yucheng Zhao</a>
+</div>
+<p class="affiliation">Dexmal</p>
+</div>
+<div class="actions">
+<a class="button primary" href="https://arxiv.org/abs/2612.24127" target="_blank" rel="noopener">arXiv<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div>
+</div>
+<section class="wrap lead" id="demo" aria-label="Real-time comparison">
+<div class="player" id="comparison" data-view="third">
+<div class="pair">
+<figure><video playsinline muted preload="auto" poster="assets/baseline-third.jpg" src="assets/baseline-third.mp4" aria-label="Nominal 1× policy on the DOS-W1"></video><figcaption>Baseline <span>1×</span></figcaption><output>0.00 s</output></figure>
+<figure><video playsinline muted preload="auto" poster="assets/turbo-third.jpg" src="assets/turbo-third.mp4" aria-label="Adaptive execution on the same robot"></video><figcaption class="turbo"><svg><use href="#mark"/></svg>TURBO</figcaption><output>0.00 s</output></figure>
+</div>
+<div class="angles" role="group" aria-label="Switch both camera views">
+<button data-camera="third" aria-pressed="true">Third-person</button>
+<button data-camera="main" aria-pressed="false">Overhead</button>
+<button data-camera="wrist" aria-pressed="false">Wrist</button>
+</div>
+<div class="controls"></div>
+</div>
+<div class="metrics">
+<div><b>2.67×</b><span>vs. human demonstrations</span></div>
+<div><b>2.43×</b><span>vs. 1× policy execution</span></div>
+<div><b>10.88 <small>s</small></b><span>Mean completion time</span></div>
+<div><b>100<small>%</small></b><span>Success in 30 trials</span></div>
+</div>
+<p class="note">All videos play at their original speed (1×) by default.</p>
+</section>
+<section id="demos" class="tint">
+<div class="section wrap">
+<h2>TURBO in action</h2>
+<p class="summary">Both demos play at their original speed (1×). A single arm picks parcels from a moving conveyor, and two arms sort parcels together. Hourly rates are extrapolated from the recorded runs.</p>
+<div class="showcase">
+<article>
+<div id="conveyor" class="player" role="group" aria-label="Single-arm conveyor picking">
+<div class="pair"><figure><video muted playsinline preload="metadata" src="assets/conveyor.mp4" poster="assets/conveyor.jpg" aria-label="A single arm picks parcels from a moving conveyor and places them in a bin"></video></figure></div>
+<div class="controls"></div></div>
+<h3>Single-arm conveyor picking</h3>
+<p><b>2,520</b> picks per hour</p>
+</article>
+<article>
+<div id="sorting" class="player" role="group" aria-label="Dual-arm parcel sorting">
+<div class="pair"><figure><video muted playsinline preload="metadata" src="assets/sorting.mp4" poster="assets/sorting.jpg" aria-label="Two arms sort parcels with the labels facing up"></video></figure></div>
+<div class="controls"></div></div>
+<h3>Dual-arm parcel sorting</h3>
+<p><b>2,065</b> parcels per hour</p>
+</article>
+</div>
+</div>
+</section>
+<section class="section wrap explanation" id="method">
+<div class="copy"><h2>Where can a robot move faster?</h2>
+<p>A pen is only 10 mm high. A small error during pickup can push it away. Once the pen is secure, the arm can move quickly across the table, then slow down to release it inside the tray.</p>
+<p>TURBO keeps the policy’s predicted waypoints in order and changes the time between them. The same task-trained π<sub>0.5</sub> policy executes every run.</p></div>
+<button class="zoom" aria-label="Enlarge the task illustration"><img loading="lazy" src="assets/task_tempo.png" alt="Picking and placing benefit from slower alignment. Transport can be faster."></button>
+</section>
+<section class="tint"><div class="wrap section"><h2>Adaptive pacing in motion</h2>
+<p class="summary">Follow one rollout from the main and wrist cameras. Scrub the recording to see the action rate fall during alignment and rise during transport.</p>
+<div id="trace" class="player">
+<div class="pair"><figure><video muted playsinline preload="metadata" poster="assets/arm.jpg" src="assets/arm.mp4" aria-label="Main camera"></video><figcaption>Main view</figcaption></figure>
+<figure><video muted playsinline preload="metadata" poster="assets/wrist.jpg" src="assets/wrist.mp4" aria-label="Wrist camera"></video><figcaption>Wrist view</figcaption></figure></div>
+<div class="chart"><div class="charttitle"><strong>Action rate</strong><span id="stage"></span><b id="rate">125 Hz</b></div>
+<div class="plot"><span>125 Hz</span><span>60 Hz</span><canvas id="plot" aria-label="Measured action rate by recording time"></canvas></div>
+</div><div class="controls"></div></div>
+<p class="note">The queue supplies waypoints at 60–125 Hz. The low-level controller runs at 250 Hz throughout.</p>
+</div></section>
+<section class="wrap section" id="framework">
+<h2>The TURBO framework</h2>
+<p class="summary">Faster execution changes both what the policy sees and how closely the arm follows its predictions. TURBO addresses both effects while adapting the pace of each new action sequence.</p>
+<div class="tabs" role="tablist" aria-label="Framework details"></div>
+<div id="panel" role="tabpanel"><p></p><button class="zoom" aria-label="Enlarge method figure"><img src="assets/overview.png" alt="TURBO architecture" loading="lazy"></button></div>
+</section>
+<section id="results" class="wrap section">
+<h2>Task duration and reliability</h2>
+<p class="summary">With TURBO, the DOS-W1 arm placed all three pens in the tray and returned home in 10.88 s on average, the shortest mean time among configurations that succeeded in all 30 trials.</p>
+<p class="controllers"><strong>Servo control</strong> sends joint position targets to the robot’s built-in controller. <strong>Torque-level control</strong> computes joint torques directly using feedback and feedforward compensation. <strong>TURBO</strong> combines torque-level control with adaptive pacing.</p>
+<div class="overflow" tabindex="0"><table>
+<thead><tr><th>Controller and rate</th><th>Mean time ± SD</th><th>Success</th><th>Retry rate</th><th>Speedup vs. demonstrations</th></tr></thead>
+<tbody>
+<tr><td>Servo 1×</td><td>31.45 ± 6.60 s</td><td>28/30</td><td>70.0%</td><td>0.92×</td></tr>
+<tr><td>Servo 2×</td><td>28.39 ± 10.38 s</td><td>24/30</td><td>100.0%</td><td>1.02×</td></tr>
+<tr><td>Torque-level 1×</td><td>26.44 ± 3.32 s</td><td>30/30</td><td>23.3%</td><td>1.10×</td></tr>
+<tr><td>Torque-level 2×</td><td>13.97 ± 0.29 s</td><td>30/30</td><td>0.0%</td><td>2.08×</td></tr>
+<tr><td>Torque-level 3×</td><td>10.51 ± 3.34 s</td><td>26/30</td><td>43.3%</td><td>2.76×</td></tr>
+<tr><td>TURBO (adaptive)</td><td>10.88 ± 0.60 s</td><td>30/30</td><td>23.3%</td><td>2.67×</td></tr>
+</tbody></table></div>
+<p class="note" id="baseNote">Human demonstrations took 29 s on average.</p>
+</section>
+<section class="wrap section" id="citation"><h2>Citation</h2>
+<div class="bib">
+<div class="bib-tools">
+<a href="https://arxiv.org/abs/2612.24127" target="_blank" rel="noopener">arXiv:2612.24127</a>
+<a class="bib-download" href="turbo.bib" download="turbo.bib">Download .bib</a>
+<button id="copyBib" type="button"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+</div>
+<pre id="bib">@misc{zhang2026realtimevlaturbounlockingfasterthandemonstration,
+      title={Realtime-VLA TURBO: Unlocking Faster-than-Demonstration Execution Without Retraining},
+      author={Silong Zhang and Wenyi Tan and Tiancai Wang and Yucheng Zhao},
+      year={2026},
+      eprint={2612.24127},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.24127},
+}</pre></div>
+</section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top"><svg><use href="#mark"/></svg>Realtime-VLA</a><span>Dexmal · 2026</span></div></footer>
+<dialog id="lightbox"><button aria-label="Close enlarged figure"><svg><use href="#close"/></svg></button><img alt=""></dialog>
+</body></html>
